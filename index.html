@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+
+<title>System Security Alert</title>
+
+<style>
+
+:root {
+    --bg: #050000;
+    --red: #ff1010;
+    --dark-red: #500000;
+    --white: #ffffff;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+    background: var(--bg);
+    color: var(--red);
+    font-family: 'Courier New', monospace;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#screen {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-height: 100%;
+    padding: 25px 18px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+    overflow-y: auto;
+
+    background:
+        radial-gradient(circle, #300000 0%, #100000 45%, #000 100%);
+}
+
+/* SCANLINES */
+
+#screen::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+
+    background: repeating-linear-gradient(
+        transparent 0px,
+        transparent 3px,
+        rgba(255,0,0,0.08) 4px
+    );
+
+    z-index: 5;
+}
+
+/* TOP WARNING */
+
+.top-warning {
+    font-size: clamp(13px, 3vw, 19px);
+    font-weight: bold;
+    letter-spacing: 4px;
+    margin-bottom: 15px;
+    animation: flicker 0.2s infinite;
+}
+
+.skull {
+    font-size: clamp(75px, 20vw, 145px);
+    margin-bottom: 10px;
+
+    filter: drop-shadow(0 0 20px red);
+
+    animation: shake 0.3s infinite;
+}
+
+h1 {
+    font-size: clamp(30px, 8vw, 65px);
+    font-weight: 900;
+    margin: 5px 0;
+
+    text-shadow:
+        0 0 10px red,
+        0 0 25px red,
+        0 0 50px darkred;
+
+    animation: flicker 0.15s infinite alternate;
+}
+
+.subtitle {
+    color: #ff5555;
+    font-size: clamp(13px, 4vw, 22px);
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+/* STATUS PANEL */
+
+.panel {
+    width: 100%;
+    max-width: 600px;
+
+    border: 1px solid red;
+    background: rgba(40,0,0,0.7);
+
+    padding: 15px;
+    margin: 8px 0;
+
+    box-shadow: 0 0 15px rgba(255,0,0,0.3);
+}
+
+.status {
+    font-size: clamp(12px, 3.5vw, 16px);
+    color: white;
+    text-align: left;
+    line-height: 1.8;
+}
+
+.status span {
+    color: #ff3333;
+}
+
+/* COUNTDOWN */
+
+.countdown-title {
+    font-size: clamp(17px, 5vw, 27px);
+    font-weight: bold;
+    margin: 15px 0;
+    text-shadow: 0 0 15px red;
+}
+
+#countdown {
+    font-size: clamp(45px, 13vw, 85px);
+    font-weight: bold;
+    color: red;
+    text-shadow: 0 0 25px red;
+    margin: 10px 0;
+}
+
+/* PROGRESS BAR */
+
+.progress-container {
+    width: 100%;
+    max-width: 550px;
+    height: 18px;
+
+    border: 1px solid red;
+    background: #200000;
+
+    overflow: hidden;
+    margin: 15px 0;
+}
+
+#progress {
+    height: 100%;
+    width: 0%;
+
+    background: linear-gradient(
+        90deg,
+        darkred,
+        red,
+        #ff7777
+    );
+
+    box-shadow: 0 0 15px red;
+    transition: width 0.5s linear;
+}
+
+/* ALERT MESSAGE */
+
+.alert {
+    color: white;
+    font-size: clamp(13px, 3.5vw, 18px);
+    line-height: 1.6;
+    margin: 15px 0;
+    max-width: 600px;
+}
+
+#dynamicMessage {
+    color: red;
+    font-size: clamp(14px, 4vw, 20px);
+    font-weight: bold;
+    min-height: 30px;
+}
+
+/* SIREN INDICATOR */
+
+.siren-indicator {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-top: 15px;
+    font-size: 13px;
+}
+
+.light {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: red;
+    box-shadow: 0 0 15px red;
+    animation: blink 0.4s infinite alternate;
+}
+
+/* ANIMATIONS */
+
+@keyframes flicker {
+    0% { opacity: 1; }
+    50% { opacity: 0.65; }
+    100% { opacity: 1; }
+}
+
+@keyframes shake {
+    0% { transform: translate(0,0) rotate(0); }
+    25% { transform: translate(-4px,2px) rotate(-2deg); }
+    50% { transform: translate(4px,-2px) rotate(2deg); }
+    75% { transform: translate(-2px,-2px) rotate(-1deg); }
+    100% { transform: translate(0,0) rotate(0); }
+}
+
+@keyframes blink {
+    from { opacity: 0.3; }
+    to { opacity: 1; }
+}
+
+@media (max-height: 650px) {
+
+    #screen {
+        justify-content: flex-start;
+    }
+
+    .skull {
+        font-size: 65px;
+    }
+
+    h1 {
+        font-size: 30px;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- CUSTOM WAV SOUND -->
+
+<audio
+    id="alarmAudio"
+    src="./prank%20sound.wav"
+    preload="auto"
+    loop>
+</audio>
+
+
+<!-- WARNING SCREEN -->
+
+<div id="screen">
+
+    <div class="top-warning">
+        ⚠ SECURITY ALERT ⚠
+    </div>
+
+    <div class="skull">💀</div>
+
+    <h1>SYSTEM COMPROMISED</h1>
+
+    <div class="subtitle">
+  <h1><strong>MALWARE DETECTED!</strong></h1>
+    </div>
+
+    <div class="panel">
+
+        <div class="status">
+
+            <div><span>></span> Scanning system...</div>
+
+            <div><span>></span> Detecting security threats...</div>
+
+            <div><span>></span> Access level: CRITICAL</div>
+
+            <div><span>></span> Security breach: SIMULATED</div>
+
+        </div>
+
+    </div>
+
+    <div class="countdown-title">
+        DEVICE SHUTDOWN SIMULATION
+    </div>
+
+    <div id="countdown">00:30</div>
+
+    <div class="progress-container">
+
+        <div id="progress"></div>
+
+    </div>
+
+    <div id="dynamicMessage">
+        Running simulated security scan...
+    </div>
+
+    <div class="alert">
+<h1>your phone will self distruct after the countdown.... <strong>TAP ON THE SCREEN TO STOP!</strong></h1>
+    </div>
+
+    <div class="siren-indicator">
+
+        <div class="light"></div>
+
+        WARNING SIMULATION ACTIVE
+
+        <div class="light"></div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+/* =================================
+   ELEMENTS
+================================= */
+
+const screen = document.getElementById("screen");
+
+const countdownEl = document.getElementById("countdown");
+
+const progressEl = document.getElementById("progress");
+
+const messageEl = document.getElementById("dynamicMessage");
+
+const alarmAudio = document.getElementById("alarmAudio");
+
+
+/* =================================
+   VARIABLES
+================================= */
+
+let seconds = 30;
+
+let messageIndex = 0;
+
+let finished = false;
+
+let soundStarted = false;
+
+let stopped = false;
+
+
+/* =================================
+   MESSAGE ROTATION
+================================= */
+
+const messages = [
+
+    "Scanning device security...",
+
+    "Checking system integrity...",
+
+    "Simulating unauthorized access...",
+
+    "Analyzing security threats...",
+
+    "Simulated emergency shutdown pending...",
+
+    "Security simulation in progress..."
+
+];
+
+
+const messageInterval = setInterval(() => {
+
+    if (stopped || finished) return;
+
+    messageIndex = (messageIndex + 1) % messages.length;
+
+    messageEl.textContent = messages[messageIndex];
+
+}, 1800);
+
+
+/* =================================
+   CUSTOM WAV EMERGENCY SOUND
+================================= */
+
+async function startSound() {
+
+    // Do not restart the sound after the red screen appears.
+
+    if (soundStarted || finished || stopped) return;
+
+    try {
+
+        alarmAudio.loop = true;
+
+        alarmAudio.volume = 1;
+
+        await alarmAudio.play();
+
+        soundStarted = true;
+
+    } catch (error) {
+
+        // Mobile browsers may require a tap before allowing audio.
+
+        console.log("Tap the page once to enable the warning sound.");
+
+    }
+
+}
+
+
+/* =================================
+   STOP SOUND
+================================= */
+
+function stopSound() {
+
+    alarmAudio.pause();
+
+    alarmAudio.currentTime = 0;
+
+    soundStarted = false;
+
+}
+
+
+/* =================================
+   ATTEMPT AUTOPLAY
+================================= */
+
+window.addEventListener("load", startSound);
+
+
+/* ANDROID AUDIO FALLBACK */
+
+document.addEventListener("pointerdown", () => {
+
+    if (!finished && !stopped) {
+
+        startSound();
+
+    }
+
+});
+
+
+document.addEventListener("keydown", () => {
+
+    if (!finished && !stopped) {
+
+        startSound();
+
+    }
+
+});
+
+
+/* =================================
+   COUNTDOWN
+================================= */
+
+const countdownInterval = setInterval(() => {
+
+    if (stopped || finished) return;
+
+    seconds--;
+
+    if (seconds <= 0) {
+
+        seconds = 0;
+
+        finished = true;
+
+        clearInterval(countdownInterval);
+
+        clearInterval(messageInterval);
+
+
+        /*
+            HIDE THE WARNING SCREEN.
+
+            Keep the audio element in the document
+            so the WAV sound can continue playing.
+        */
+
+        screen.style.display = "none";
+
+
+        /*
+            CREATE A COMPLETELY PLAIN RED SCREEN.
+        */
+
+        const redScreen = document.createElement("div");
+
+        redScreen.id = "redScreen";
+
+        redScreen.style.cssText = `
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            background: #ff0000;
+            z-index: 999999;
+        `;
+
+        document.body.appendChild(redScreen);
+
+
+        /*
+            TAP THE RED SCREEN TO STOP THE SOUND.
+
+            The screen remains completely red.
+        */
+
+        redScreen.addEventListener("pointerdown", stopSound);
+
+
+        /*
+            ESCAPE KEY STOPS THE SOUND.
+        */
+
+        document.addEventListener("keydown", (event) => {
+
+            if (event.key === "Escape") {
+
+                stopSound();
+
+            }
+
+        });
+
+
+        document.title = "";
+
+        return;
+
+    }
+
+
+    /* UPDATE COUNTDOWN */
+
+    countdownEl.textContent =
+        "00:" + String(seconds).padStart(2, "0");
+
+
+    /* UPDATE PROGRESS BAR */
+
+    const progress = ((30 - seconds) / 30) * 100;
+
+    progressEl.style.width = progress + "%";
+
+
+}, 1000);
+
+
+/* =================================
+   STOP AUDIO WHEN PAGE IS CLOSED
+================================= */
+
+window.addEventListener("pagehide", () => {
+
+    alarmAudio.pause();
+
+});
+
+</script>
+
+</body>
+</html>
