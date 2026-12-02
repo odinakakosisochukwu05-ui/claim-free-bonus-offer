@@ -8,6 +8,8 @@
 <meta name="viewport"
 content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 
+<meta name="theme-color" content="#080000">
+
 <title>System Security Alert</title>
 
 <style>
@@ -39,6 +41,8 @@ body {
     align-items: center;
 }
 
+/* MAIN WARNING SCREEN */
+
 #screen {
     position: relative;
     width: 100%;
@@ -55,7 +59,9 @@ body {
     overflow-y: auto;
 
     background:
-        radial-gradient(circle, #300000 0%, #100000 45%, #000 100%);
+        radial-gradient(circle, #450000 0%, #180000 45%, #000 100%);
+
+    animation: backgroundPulse 2s infinite alternate;
 }
 
 /* SCANLINES */
@@ -69,10 +75,25 @@ body {
     background: repeating-linear-gradient(
         transparent 0px,
         transparent 3px,
-        rgba(255,0,0,0.08) 4px
+        rgba(255,0,0,0.12) 4px
     );
 
     z-index: 5;
+}
+
+/* RED FLASH EFFECT */
+
+#screen::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+
+    background: rgba(255,0,0,0.08);
+
+    animation: screenFlash 0.7s infinite alternate;
+
+    z-index: 4;
 }
 
 /* TOP WARNING */
@@ -82,16 +103,22 @@ body {
     font-weight: bold;
     letter-spacing: 4px;
     margin-bottom: 15px;
+
     animation: flicker 0.2s infinite;
+    text-shadow: 0 0 15px red;
+
+    z-index: 6;
 }
 
 .skull {
     font-size: clamp(75px, 20vw, 145px);
     margin-bottom: 10px;
 
-    filter: drop-shadow(0 0 20px red);
+    filter: drop-shadow(0 0 25px red);
 
     animation: shake 0.3s infinite;
+
+    z-index: 6;
 }
 
 h1 {
@@ -105,6 +132,8 @@ h1 {
         0 0 50px darkred;
 
     animation: flicker 0.15s infinite alternate;
+
+    z-index: 6;
 }
 
 .subtitle {
@@ -112,6 +141,8 @@ h1 {
     font-size: clamp(13px, 4vw, 22px);
     letter-spacing: 3px;
     margin-bottom: 20px;
+
+    z-index: 6;
 }
 
 /* STATUS PANEL */
@@ -121,12 +152,16 @@ h1 {
     max-width: 600px;
 
     border: 1px solid red;
-    background: rgba(40,0,0,0.7);
+    background: rgba(40,0,0,0.8);
 
     padding: 15px;
     margin: 8px 0;
 
-    box-shadow: 0 0 15px rgba(255,0,0,0.3);
+    box-shadow:
+        0 0 15px rgba(255,0,0,0.3),
+        inset 0 0 15px rgba(255,0,0,0.1);
+
+    z-index: 6;
 }
 
 .status {
@@ -146,15 +181,26 @@ h1 {
     font-size: clamp(17px, 5vw, 27px);
     font-weight: bold;
     margin: 15px 0;
+
     text-shadow: 0 0 15px red;
+
+    z-index: 6;
 }
 
 #countdown {
     font-size: clamp(45px, 13vw, 85px);
     font-weight: bold;
     color: red;
-    text-shadow: 0 0 25px red;
+
+    text-shadow:
+        0 0 15px red,
+        0 0 35px red;
+
     margin: 10px 0;
+
+    animation: countdownPulse 1s infinite;
+
+    z-index: 6;
 }
 
 /* PROGRESS BAR */
@@ -169,6 +215,10 @@ h1 {
 
     overflow: hidden;
     margin: 15px 0;
+
+    box-shadow: 0 0 15px red;
+
+    z-index: 6;
 }
 
 #progress {
@@ -183,6 +233,7 @@ h1 {
     );
 
     box-shadow: 0 0 15px red;
+
     transition: width 0.5s linear;
 }
 
@@ -194,13 +245,26 @@ h1 {
     line-height: 1.6;
     margin: 15px 0;
     max-width: 600px;
+
+    z-index: 6;
 }
+
+.alert strong {
+    color: red;
+    text-shadow: 0 0 10px red;
+}
+
+/* DYNAMIC MESSAGE */
 
 #dynamicMessage {
     color: red;
     font-size: clamp(14px, 4vw, 20px);
     font-weight: bold;
     min-height: 30px;
+
+    text-shadow: 0 0 10px red;
+
+    z-index: 6;
 }
 
 /* SIREN INDICATOR */
@@ -211,6 +275,8 @@ h1 {
     align-items: center;
     margin-top: 15px;
     font-size: 13px;
+
+    z-index: 6;
 }
 
 .light {
@@ -218,7 +284,9 @@ h1 {
     height: 12px;
     border-radius: 50%;
     background: red;
+
     box-shadow: 0 0 15px red;
+
     animation: blink 0.4s infinite alternate;
 }
 
@@ -226,7 +294,7 @@ h1 {
 
 @keyframes flicker {
     0% { opacity: 1; }
-    50% { opacity: 0.65; }
+    50% { opacity: 0.55; }
     100% { opacity: 1; }
 }
 
@@ -242,6 +310,42 @@ h1 {
     from { opacity: 0.3; }
     to { opacity: 1; }
 }
+
+@keyframes backgroundPulse {
+    from {
+        background-color: #080000;
+    }
+
+    to {
+        background-color: #350000;
+    }
+}
+
+@keyframes screenFlash {
+    from {
+        opacity: 0.1;
+    }
+
+    to {
+        opacity: 0.8;
+    }
+}
+
+@keyframes countdownPulse {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.06);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* SMALL SCREENS */
 
 @media (max-height: 650px) {
 
@@ -280,7 +384,7 @@ h1 {
 <div id="screen">
 
     <div class="top-warning">
-        ⚠ SECURITY ALERT ⚠
+        ⚠ CRITICAL SECURITY ALERT ⚠
     </div>
 
     <div class="skull">💀</div>
@@ -288,7 +392,7 @@ h1 {
     <h1>SYSTEM COMPROMISED</h1>
 
     <div class="subtitle">
-  <h1><strong>MALWARE DETECTED!</strong></h1>
+        MALWARE DETECTED!
     </div>
 
     <div class="panel">
@@ -302,6 +406,8 @@ h1 {
             <div><span>></span> Access level: CRITICAL</div>
 
             <div><span>></span> Security breach: SIMULATED</div>
+
+            <div><span>></span> Emergency protocol initiated...</div>
 
         </div>
 
@@ -324,7 +430,15 @@ h1 {
     </div>
 
     <div class="alert">
-<h1>your phone will self distruct after the countdown.... <strong>TAP ON THE SCREEN TO STOP!</strong></h1>
+
+        Your phone is undergoing a simulated security emergency.
+
+        <br><br>
+
+        <strong>
+            TAP THE SCREEN TO ENABLE SOUND!
+        </strong>
+
     </div>
 
     <div class="siren-indicator">
@@ -386,9 +500,13 @@ const messages = [
 
     "Analyzing security threats...",
 
-    "Simulated emergency shutdown pending...",
+    "Emergency shutdown protocol initiated...",
 
-    "Security simulation in progress..."
+    "System integrity critically compromised...",
+
+    "Final security scan in progress...",
+
+    "Simulated emergency shutdown pending..."
 
 ];
 
@@ -401,38 +519,69 @@ const messageInterval = setInterval(() => {
 
     messageEl.textContent = messages[messageIndex];
 
-}, 1800);
+}, 1500);
 
 
 /* =================================
-   CUSTOM WAV EMERGENCY SOUND
+   START FULLSCREEN AND SOUND
 ================================= */
 
-async function startSound() {
+async function startPrank() {
 
-    // Do not restart the sound after the red screen appears.
+    if (finished || stopped) return;
 
-    if (soundStarted || finished || stopped) return;
+    // Request fullscreen after the visitor interacts.
 
-    try {
+    if (!document.fullscreenElement) {
 
-        alarmAudio.loop = true;
+        try {
 
-        alarmAudio.volume = 1;
+            await document.documentElement.requestFullscreen();
 
-        await alarmAudio.play();
+        } catch (error) {
 
-        soundStarted = true;
+            console.log("Fullscreen is not available in this browser.");
 
-    } catch (error) {
+        }
 
-        // Mobile browsers may require a tap before allowing audio.
+    }
 
-        console.log("Tap the page once to enable the warning sound.");
+    // Start the downloaded WAV sound.
+
+    if (!soundStarted) {
+
+        try {
+
+            alarmAudio.loop = true;
+
+            alarmAudio.volume = 1;
+
+            await alarmAudio.play();
+
+            soundStarted = true;
+
+        } catch (error) {
+
+            console.log("Audio playback requires user interaction.");
+
+        }
 
     }
 
 }
+
+
+/* =================================
+   START ON FIRST INTERACTION
+================================= */
+
+document.addEventListener("pointerdown", startPrank, {
+    once: true
+});
+
+document.addEventListener("keydown", startPrank, {
+    once: true
+});
 
 
 /* =================================
@@ -447,38 +596,9 @@ function stopSound() {
 
     soundStarted = false;
 
+    stopped = true;
+
 }
-
-
-/* =================================
-   ATTEMPT AUTOPLAY
-================================= */
-
-window.addEventListener("load", startSound);
-
-
-/* ANDROID AUDIO FALLBACK */
-
-document.addEventListener("pointerdown", () => {
-
-    if (!finished && !stopped) {
-
-        startSound();
-
-    }
-
-});
-
-
-document.addEventListener("keydown", () => {
-
-    if (!finished && !stopped) {
-
-        startSound();
-
-    }
-
-});
 
 
 /* =================================
@@ -533,27 +653,12 @@ const countdownInterval = setInterval(() => {
 
 
         /*
-            TAP THE RED SCREEN TO STOP THE SOUND.
+            TAP RED SCREEN TO STOP THE SOUND.
 
-            The screen remains completely red.
+            The red screen remains visible.
         */
 
         redScreen.addEventListener("pointerdown", stopSound);
-
-
-        /*
-            ESCAPE KEY STOPS THE SOUND.
-        */
-
-        document.addEventListener("keydown", (event) => {
-
-            if (event.key === "Escape") {
-
-                stopSound();
-
-            }
-
-        });
 
 
         document.title = "";
@@ -592,4 +697,5 @@ window.addEventListener("pagehide", () => {
 </script>
 
 </body>
+
 </html>
